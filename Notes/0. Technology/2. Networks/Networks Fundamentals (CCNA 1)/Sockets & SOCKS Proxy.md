@@ -18,6 +18,25 @@ Los **sockets** son puntos finales (*endpoints*) de una comunicación bidireccio
 - *Port*: Identifica una aplicación o proceso específico en el dispositivo.
 - *Socket Address*: Combinación de una dirección IP y un puerto.
 
+> [!warning] It's not a conection
+> Un **socket** es un endpoint de comunicación. Una conexión es una relación de comunicación establecida entre endpoints, cuando el protocolo utilizado contempla ese concepto. Por eso, por ejemplo, se puede crear un socket TCP sin haber establecido ningún tipo de conexión, dando como resultado tener el socket pero no estar conectadolo a ningun servidor. 
+> 
+> Los tipos de socket:
+> -  `SOCK_STREAM`: Flujo de bytes, orientado a conexión
+> - `SOCK_DGRAM`: Mensajes individuales, sin conexión obligatoria.
+> - `SOCK_RAW`: Acceso a protocolos de red de bajo nivel.
+> 
+> Las address family:
+> - `AF_INET` (*IPv4*): Direcciones IPv4.
+> - `AF_INET6` (IPv6): Direcciones IPv6.
+> - `AF_UNIX` (Unix Domain): Comunicación local entre procesos.
+>   
+>   Puerto vs Socket
+> 
+> Un puerto es un número utilizado por los protocolos de transporte, mientras que el socket es un **objetio de comunicación administrado por el sistema operativo**. Un socket TCP puede tener una dirección local y una dirección remota. 
+> Esto explica esos ejemplos en donde un servidor puede tener cientos o miles de conexiones TCP simultáneas utilizando el mismo puerto local. Todas esas conexiones tienen como destino el mismo servidor y puerto, pero se distinguen por sus dirección y puertos de origen, el servidor no necesita abirr un puerto diferente para cada cliente.
+>   
+
 ---
 # PoC
 
